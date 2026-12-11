@@ -1,0 +1,162 @@
+<article class="md:col-span-6 lg:col-span-6 bg-[#0d0e13] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between shadow-2xl relative" data-code-card>
+  <!-- Terminal Header -->
+  <div class="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08]">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-[#f87171] inline-block shadow-sm"></span>
+      <span class="w-3 h-3 rounded-full bg-[#fbbf24] inline-block shadow-sm"></span>
+      <span class="w-3 h-3 rounded-full bg-[#4edea3] inline-block shadow-sm"></span>
+      <span class="font-mono text-xs text-zinc-400 ml-2">checkCoffee.ts</span>
+    </div>
+    <button
+      class="px-2.5 py-1 rounded-md bg-[#1e1f25] hover:bg-[#292a2f] text-[#4edea3] hover:text-[#6ffbbe] border border-[#4edea3]/30 font-mono text-xs font-semibold tracking-wider flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+      data-run-snippet
+      type="button"
+    >
+      <span class="material-symbols-outlined text-[15px]" data-run-icon>play_arrow</span>
+      <span data-run-text>RUN</span>
+    </button>
+  </div>
+  <!-- Syntax Highlighted Code Area -->
+  <div class="min-h-[140px] flex flex-col justify-center bg-[#090a0f]/60 rounded-xl p-3 border border-white/[0.04]">
+    <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-300 overflow-x-auto whitespace-pre"><code data-code-target></code><span class="terminal-cursor" data-cursor></span></pre>
+  </div>
+  <!-- Terminal Output Console -->
+  <div class="mt-3 px-3 py-2 rounded-lg bg-[#090a0f] border border-white/[0.06] text-xs font-mono flex items-center justify-between" data-terminal-output>
+    <span class="text-zinc-300" data-output-content>&gt; Output: <span class="text-[#4edea3]">☕ ¡Café listo! (status: true)</span></span>
+    <span class="text-[#4edea3] font-semibold" data-output-status>[200 OK]</span>
+  </div>
+</article>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-code-card]')
+  if (card) {
+    const codeTarget = card.querySelector<HTMLElement>('[data-code-target]')
+    const runBtn = card.querySelector<HTMLButtonElement>('[data-run-snippet]')
+    const runIcon = card.querySelector<HTMLElement>('[data-run-icon]')
+    const runText = card.querySelector<HTMLElement>('[data-run-text]')
+    const output = card.querySelector<HTMLElement>('[data-terminal-output]')
+    const outputContent = card.querySelector<HTMLElement>('[data-output-content]')
+    const outputStatus = card.querySelector<HTMLElement>('[data-output-status]')
+
+    const codeSnippetTokens = [
+      { text: 'function', className: 'text-[#EC4899] font-semibold' },
+      { text: ' ' },
+      { text: 'checkCoffee', className: 'text-[#4edea3] font-bold' },
+      { text: '(' },
+      { text: 'wantCoffee', className: 'text-[#00F2FE]' },
+      { text: ': ' },
+      { text: 'boolean', className: 'text-[#6ff6ff]' },
+      { text: ') {\n  ' },
+      { text: 'return', className: 'text-[#EC4899] font-semibold' },
+      { text: ' {\n    ' },
+      { text: 'wantsCoffee', className: 'text-white' },
+      { text: ': wantCoffee,\n    ' },
+      { text: 'message', className: 'text-white' },
+      { text: ': wantCoffee\n      ? ' },
+      { text: '"☕ ¡Café listo! (status: true)"', className: 'text-[#4edea3]' },
+      { text: '\n      : ' },
+      { text: '"😴 En recarga de energía"', className: 'text-zinc-500' },
+      { text: '\n  };\n}' },
+    ]
+
+    let typingTimeoutId: number | undefined
+    let coffeeState = true
+
+    function renderFullCodeImmediately() {
+      if (!codeTarget) return
+      codeTarget.innerHTML = codeSnippetTokens
+        .map((token) =>
+          token.className ? `<span class="${token.className}">${escapeHtml(token.text)}</span>` : escapeHtml(token.text),
+        )
+        .join('')
+    }
+
+    function escapeHtml(str: string) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    }
+
+    function startTypewriterAnimation(callback?: () => void) {
+      if (!codeTarget) return
+      if (typingTimeoutId) window.clearTimeout(typingTimeoutId)
+      codeTarget.innerHTML = ''
+
+      const charQueue: { char: string; className: string | null }[] = []
+      codeSnippetTokens.forEach((token) => {
+        for (let i = 0; i < token.text.length; i++) {
+          charQueue.push({ char: token.text[i], className: token.className || null })
+        }
+      })
+
+      let currentIndex = 0
+      let currentSpan: HTMLSpanElement | null = null
+      let activeClass: string | null = null
+
+      const typeNext = () => {
+        if (currentIndex < charQueue.length) {
+          const item = charQueue[currentIndex]
+          if (item.className !== activeClass) {
+            activeClass = item.className
+            if (activeClass) {
+              currentSpan = document.createElement('span')
+              currentSpan.className = activeClass
+              codeTarget.appendChild(currentSpan)
+            } else {
+              currentSpan = null
+            }
+          }
+
+          if (currentSpan) {
+            currentSpan.textContent += item.char
+          } else {
+            codeTarget.appendChild(document.createTextNode(item.char))
+          }
+
+          currentIndex++
+          let delay = 14 + Math.random() * 16
+          if (item.char === '\n') delay = 70
+          if (item.char === ';') delay = 50
+          typingTimeoutId = window.setTimeout(typeNext, delay)
+        } else {
+          callback?.()
+        }
+      }
+
+      typeNext()
+    }
+
+    function runCoffeeSnippet() {
+      if (runIcon) {
+        runIcon.innerText = 'refresh'
+        runIcon.classList.add('animate-spin')
+      }
+      if (runText) runText.innerText = 'RUNNING...'
+      if (output) output.classList.add('opacity-40')
+
+      coffeeState = !coffeeState
+
+      startTypewriterAnimation(() => {
+        if (runIcon) {
+          runIcon.innerText = 'play_arrow'
+          runIcon.classList.remove('animate-spin')
+        }
+        if (runText) runText.innerText = 'RUN'
+
+        if (output && outputContent && outputStatus) {
+          if (coffeeState) {
+            outputContent.innerHTML = '> Output: <span class="text-[#4edea3]">☕ ¡Café listo! (status: true)</span>'
+            outputStatus.innerText = '[200 OK]'
+            outputStatus.className = 'text-[#4edea3] font-semibold'
+          } else {
+            outputContent.innerHTML = '> Output: <span class="text-[#6ff6ff]">😴 En recarga de energía (status: false)</span>'
+            outputStatus.innerText = '[304 IDLE]'
+            outputStatus.className = 'text-zinc-500 font-semibold'
+          }
+          output.classList.remove('opacity-40')
+        }
+      })
+    }
+
+    runBtn?.addEventListener('click', runCoffeeSnippet)
+    startTypewriterAnimation()
+  }
+</script>
