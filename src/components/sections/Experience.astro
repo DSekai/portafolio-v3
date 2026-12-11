@@ -1,0 +1,68 @@
+---
+const experience = [
+  {
+    role: 'Desarrollador Full Stack Senior / Lead Freelance',
+    company: 'SekaiDev Digital Studio • Proyectos Globales',
+    period: '2022 — PRESENTE',
+    description:
+      'Diseño, arquitectura e implementación integral de sistemas SaaS y dashboards de alta demanda construidos con React, Node.js y bases de datos relacionales PostgreSQL. Optimización de tiempos de respuesta en endpoints REST hasta en un 42% y modelado de esquemas relacionales complejos con alta integridad transaccional.',
+    tags: ['React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Tailwind CSS'],
+    dotClass: 'bg-[#4edea3] shadow-[0_0_10px_#4edea3]',
+  },
+  {
+    role: 'Desarrollador MERN Stack',
+    company: 'Soluciones Digitales & Startups',
+    period: '2021 — 2022',
+    description:
+      'Desarrollo de interfaces de usuario interactivas con React y gestión de estado global. Construcción de microservicios con Express y MongoDB, autenticación con JWT y roles de usuario basados en permisos seguros. Despliegue continuo en entornos de nube.',
+    tags: ['React.js', 'Express.js', 'MongoDB', 'REST APIs'],
+    dotClass: 'bg-[#10b981]/70',
+  },
+  {
+    role: 'Desarrollador Web Frontend & Bases de Datos',
+    company: 'Iniciativas de Software Autónomo',
+    period: '2020 — 2021',
+    description:
+      'Creación de módulos interactivos en JavaScript moderno, migración de bases de datos relacionales a esquemas normalizados en MySQL y PostgreSQL. Implementación de patrones de accesibilidad y performance web con mediciones Lighthouse de 95+.',
+    tags: ['JavaScript', 'MySQL', 'PostgreSQL', 'UI/UX'],
+    dotClass: 'bg-[#10b981]/40',
+  },
+]
+---
+
+<section class="pt-6" id="experiencia">
+  <div class="flex items-center justify-between mb-8 pb-3 border-b border-white/[0.06]">
+    <div class="flex items-center gap-3">
+      <div class="w-3 h-3 rounded-full bg-[#4edea3] shadow-[0_0_10px_#4edea3]"></div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Experiencia</h2>
+    </div>
+    <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest">Trayectoria Técnica</span>
+  </div>
+  <!-- Vertical Timeline Container -->
+  <div class="relative pl-6 sm:pl-8 space-y-6">
+    <div class="absolute left-2.5 top-4 bottom-4 w-[2px] bg-zinc-800"></div>
+
+    {experience.map((item) => (
+      <div class="relative group">
+        <div class={`absolute -left-6 sm:-left-8 top-5 w-3.5 h-3.5 rounded-full ring-4 ring-[#090A0F] group-hover:scale-125 transition-transform ${item.dotClass}`}></div>
+        <div class="bento-card rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">{item.role}</h3>
+              <p class="text-sm font-medium text-[#4edea3]">{item.company}</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-400 bg-[#1e1f25] border border-white/[0.06] px-3 py-1 rounded-md self-start sm:self-auto">{item.period}</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed mb-4">{item.description}</p>
+          <div class="flex flex-wrap gap-2">
+            {item.tags.map((tag, index) => (
+              <span class={`px-2.5 py-1 rounded-md bg-[#1e1f25] border border-white/[0.06] font-mono text-xs ${index === 0 ? 'text-[#4edea3]' : 'text-white'}`}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
