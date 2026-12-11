@@ -1,11 +1,6 @@
 ---
-import styles from './Navigation.module.css'
-
-const pathname = Astro.url.pathname
-const isHome = pathname === '/'
-
 const sections = [
-  { name: 'Inicio', href: '/' },
+  { name: 'Inicio', href: '#inicio' },
   { name: 'Sobre mí', href: '#sobre-mi' },
   { name: 'Tecnologías', href: '#tecnologias' },
   { name: 'Experiencia', href: '#experiencia' },
@@ -14,12 +9,18 @@ const sections = [
 ]
 ---
 
-<nav class={styles.navbar} aria-label="Navegación principal">
+<nav class="hidden md:flex items-center gap-1.5 bg-[#12141A]/90 border border-white/[0.06] p-1 rounded-xl shadow-inner" aria-label="Navegación principal">
   {sections.map((section) => {
-    const id = section.href === '/' ? '' : section.href.slice(1)
+    const id = section.href.slice(1)
 
     return (
-      <a class:list={[styles.link]} href={section.href} data-nav-link data-section={id} aria-current={isHome && id === '' ? 'location' : undefined}>
+      <a
+        class="text-zinc-400 hover:text-white text-xs rounded-lg px-3 py-1.5 transition-colors whitespace-nowrap no-underline aria-[current=location]:text-[#4edea3] aria-[current=location]:font-medium aria-[current=location]:bg-[#1e1f25] aria-[current=location]:shadow-sm"
+        href={section.href}
+        data-nav-link
+        data-section={id}
+        aria-current={id === 'inicio' ? 'location' : undefined}
+      >
         {section.name}
       </a>
     )
@@ -41,11 +42,57 @@ const sections = [
     })
   }
 
-  // Estado inicial: el hash actual o "Inicio" cuando no hay hash
-  setActive(currentHash() || '')
+  const getHeaderOffset = () => {
+    const header = document.querySelector('header')
+    return (header?.getBoundingClientRect().height ?? 64) + 24
+  }
 
-  // Click en los links, back/forward y cambios manuales del hash
-  window.addEventListener('hashchange', () => setActive(currentHash() || ''))
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const scrollToSection = (id: string, behavior?: ScrollBehavior) => {
+    const element = document.getElementById(id)
+    if (!element) return
+
+    const resolvedBehavior = behavior ?? (prefersReducedMotion() ? 'auto' : 'smooth')
+    const top = element.getBoundingClientRect().top + window.scrollY - getHeaderOffset()
+    window.scrollTo({ top: Math.max(top, 0), behavior: resolvedBehavior })
+  }
+
+  // Estado inicial: el hash actual o "Inicio" cuando no hay hash
+  const initialId = currentHash() || 'inicio'
+  setActive(initialId)
+  if (currentHash()) {
+    // Ajusta la posición inicial si se entra con hash (compensa header fijo)
+    requestAnimationFrame(() => scrollToSection(initialId, 'auto'))
+  }
+
+  // Click en los links: desplazamiento suave con offset (menos agresivo)
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const id = link.dataset.section
+      if (!id) return
+
+      const element = document.getElementById(id)
+      if (!element) return
+
+      event.preventDefault()
+      scrollToSection(id)
+      history.pushState(null, '', `#${id}`)
+      setActive(id)
+    })
+  })
+
+  // Back/forward y cambios manuales del hash
+  window.addEventListener('hashchange', () => {
+    const id = currentHash() || 'inicio'
+    setActive(id)
+  })
+
+  window.addEventListener('popstate', () => {
+    const id = currentHash() || 'inicio'
+    setActive(id)
+    scrollToSection(id)
+  })
 
   // Scroll spy: resalta la sección visible, no solo la del hash
   const targets = links
@@ -72,7 +119,7 @@ const sections = [
           const [closestId] = [...visible.entries()].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0]
           setActive(closestId)
         } else if (!currentHash()) {
-          setActive('')
+          setActive('inicio')
         }
       },
       { rootMargin: '-80px 0px -55% 0px', threshold: 0 },
