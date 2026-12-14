@@ -1,29 +1,34 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 const email = 'sekaidev@hotmail.com'
 ---
 
 <section class="bg-gradient-to-r from-[#12141A] via-[#1a1b21] to-[#12141A] border border-white/[0.08] rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl">
   <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-[#10b981]/15 rounded-full blur-[90px] pointer-events-none"></div>
   <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-    <span class="font-mono text-xs text-[#4edea3] tracking-widest uppercase mb-2 font-bold">¿Creamos algo extraordinario?</span>
-    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight">¿Listo para llevar tu visión al siguiente nivel?</h2>
-    <p class="text-sm sm:text-base text-zinc-400 mb-6 leading-relaxed">
-      Disponible para roles Full Stack (MERN / PostgreSQL), colaboraciones estratégicas o desarrollo de plataformas a medida.
-    </p>
+    <span class="font-mono text-xs text-[#4edea3] tracking-widest uppercase mb-2 font-bold">{t('contact.kicker')}</span>
+    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight">{t('contact.title')}</h2>
+    <p class="text-sm sm:text-base text-zinc-400 mb-6 leading-relaxed">{t('contact.subtitle')}</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <a
         class="px-6 py-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-[#003824] font-mono text-xs uppercase tracking-wider font-extrabold transition-all shadow-[0_0_24px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)]"
         href={`mailto:${email}`}
       >
-        Contactar por Email
+        {t('contact.cta')}
       </a>
       <button
         class="px-4 py-3 rounded-xl bg-[#1e1f25] hover:bg-[#292a2f] border border-white/[0.08] text-white font-mono text-xs transition-colors flex items-center gap-2"
         data-copy-email={email}
+        data-copy-success={t('hero.copyEmailSuccess')}
         type="button"
       >
-        <span class="material-symbols-outlined text-[18px] text-[#4edea3]" data-copy-icon>content_copy</span>
-        <span data-copy-text>Copiar {email}</span>
+        <span class="material-symbols-outlined text-[18px] text-[#4edea3]" data-copy-icon>
+          content_copy
+        </span>
+        <span data-copy-text>{t('contact.copy')} {email}</span>
       </button>
     </div>
   </div>

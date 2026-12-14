@@ -1,38 +1,16 @@
 ---
 import CodeSnippetCard from '../hero/CodeSnippetCard.astro'
+
 import Me from '../../assets/iop-Ytbm8vni.jpeg'
-import ReactIcon from '../icons/React.astro'
-import NodeIcon from '../icons/Node.astro'
-import TypeScriptIcon from '../icons/TypeScript.astro'
-import JavaScriptIcon from '../icons/JavaScript.astro'
-import ExpressIcon from '../icons/Express.astro'
-import NextIcon from '../icons/Next.astro'
-import PostGreIcon from '../icons/PostGre.astro'
-import TailwindGreIcon from '../icons/Tailwind.astro'
-import MysqlIcon from '../icons/Mysql.astro'
-import MongoDBIcon from '../icons/MongoDb.astro'
-import PythonIcon from '../icons/Python.astro'
-import GitIcon from '../icons/Git.astro'
-import OpenCodeIcon from '../icons/OpenCode.astro'
-
 import CV from '../../../public/Manuel_Palta_CV_.pdf'
+import DK from '../../assets/room-iI3y2fFu.gif'
 
-const techStack = [
-  { name: 'React', label: 'Frontend', icon: ReactIcon, color: 'text-[#00F2FE]' },
-  { name: 'Node.js', label: 'Runtime', icon: NodeIcon, color: 'text-[#4edea3]' },
-  { name: 'TypeScript', label: 'Typed JS', icon: TypeScriptIcon, color: 'text-[#00F2FE]' },
-  { name: 'JavaScript', label: 'ES6+', icon: JavaScriptIcon, color: 'text-[#6ff6ff]' },
-  { name: 'Express', label: 'API REST', icon: ExpressIcon, color: 'text-zinc-400' },
-  { name: 'Next.js', label: 'Full-stack', icon: NextIcon, color: 'text-white' },
-  { name: 'PostgreSQL', label: 'Relational', icon: PostGreIcon, color: 'text-[#4edea3]' },
-  // { name: 'Tailwind', label: 'CSS Lib', icon: TailwindGreIcon, color: 'text-[#00F2FE]' },
-  { name: 'MySQL', label: 'SQL DB', icon: MysqlIcon, color: 'text-[#6ff6ff]' },
-  { name: 'MongoDB', label: 'NoSQL', icon: MongoDBIcon, color: 'text-[#4edea3]' },
-  { name: 'Python', label: 'Scripting', icon: PythonIcon, color: 'text-[#EC4899]' },
-  { name: 'Git', label: 'Workflow', icon: GitIcon, color: 'text-zinc-400' },
-  { name: 'OpenCode', label: 'AI Coding', icon: OpenCodeIcon, color: 'text-zinc-400' },
-]
+import { getTechStack } from '../../data/techStack'
+import { getLangFromUrl, useTranslations } from '../../i18n/utils'
 
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+const techStack = getTechStack(lang)
 const email = 'sekaidev@hotmail.com'
 ---
 
@@ -48,18 +26,17 @@ const email = 'sekaidev@hotmail.com'
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4edea3] opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4edea3]"></span>
             </span>
-            <span class="tracking-wide font-medium">DISPONIBLE PARA NUEVOS PROYECTOS</span>
+            <span class="tracking-wide font-medium">{t('hero.available')}</span>
           </div>
         </div>
         <!-- Main Name & Title -->
         <div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">Manuel Palta Caro</h1>
-          <p class="text-lg sm:text-xl text-[#4edea3] font-medium mt-1">Desarrollador Full Stack — MERN + PostgreSQL</p>
+          <p class="text-lg sm:text-xl text-[#4edea3] font-medium mt-1">{t('hero.role')}</p>
         </div>
         <!-- Manifesto -->
         <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-          Más que escribir código, construyo experiencias digitales con alma. Mi taller es el stack MERN, donde moldeo interfaces reactivas con React y diseño lógica robusta con Node.js. Cuando los
-          datos piden estructura, PostgreSQL se convierte en mi aliado. Lo que realmente me motiva es ver cómo mis creaciones solucionan problemas reales y hacen sonreír a los usuarios.
+          {t('hero.bio')}
         </p>
       </div>
       <!-- Social Links & Email Button Strip -->
@@ -92,7 +69,8 @@ const email = 'sekaidev@hotmail.com'
         <button
           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1e1f25] hover:bg-[#292a2f] border border-white/[0.08] hover:border-[#4edea3]/40 text-zinc-300 hover:text-white font-mono text-xs transition-all shadow-sm group/btn"
           data-copy-email={email}
-          title="Copiar correo"
+          data-copy-success={t('hero.copyEmailSuccess')}
+          title={t('hero.copyEmail')}
           type="button"
         >
           <span class="material-symbols-outlined text-[16px] text-[#4edea3] transition-transform group-hover/btn:scale-110" data-copy-icon>
@@ -107,20 +85,19 @@ const email = 'sekaidev@hotmail.com'
     <article class="md:col-span-6 lg:col-span-4 bento-card rounded-2xl p-6 flex flex-col items-center justify-between relative overflow-hidden group">
       <div class="w-full flex items-center justify-between text-zinc-500 font-mono text-xs">
         <span class="flex items-center gap-1 text-[#4edea3]">
-          {' '}
-          <span class="material-symbols-outlined text-[14px]">bolt</span> HIGH CRAFT{' '}
+          <span class="material-symbols-outlined text-[14px]">bolt</span> {t('hero.highCraft')}
         </span>
       </div>
       <!-- Profile image with glowing emerald aura -->
       <div class="relative my-4 flex items-center justify-center">
         <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#10b981]/40 to-[#00F2FE]/30 blur-md group-hover:blur-lg transition-all duration-500"></div>
         <div class="relative w-44 h-44 rounded-full overflow-hidden p-1 bg-[#12141A] border-2 border-white/[0.1] shadow-2xl">
-          <img alt="Manuel Palta Caro" class="w-full h-full object-cover rounded-full" src={Me.src} />
+          <img alt={t('hero.avatarAlt')} class="w-full h-full object-cover rounded-full" src={Me.src} />
         </div>
       </div>
       <div class="w-full text-center bg-[#1e1f25]/80 border border-white/[0.06] py-2.5 px-4 rounded-xl">
         <p class="text-white font-semibold text-sm">Manuel Palta Caro</p>
-        <p class="font-mono text-xs text-[#4edea3] tracking-wider uppercase mt-0.5">Software Craftsman • SekaiDev</p>
+        <p class="font-mono text-xs text-[#4edea3] tracking-wider uppercase mt-0.5">{t('hero.craftsman')}</p>
       </div>
     </article>
 
@@ -146,16 +123,14 @@ const email = 'sekaidev@hotmail.com'
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-[#4edea3]"></span>
-          <h2 class="font-mono text-xs text-white uppercase tracking-wider font-bold">Tecnologías &amp; Herramientas</h2>
+          <h2 class="font-mono text-xs text-white uppercase tracking-wider font-bold">{t('hero.techTitle')}</h2>
         </div>
-        <span class="font-mono text-[11px] text-zinc-500">MERN + SQL SPECIALIST</span>
       </div>
       <!-- Tech Chips Bento Matrix -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {techStack.map((tech) => (
           <div class="flex items-center gap-2 p-2 rounded-xl bg-[#1e1f25] border border-white/[0.06] hover:border-[#4edea3]/30 transition-all">
             <tech.icon width={18} height={18} />
-
             <div class="min-w-0 flex flex-col">
               <span class="font-mono text-xs text-white leading-tight font-semibold">{tech.name}</span>
               <span class="text-[10px] text-zinc-500 leading-none">{tech.label}</span>
@@ -174,7 +149,7 @@ const email = 'sekaidev@hotmail.com'
             <span class="material-symbols-outlined text-[20px]">description</span>
           </div>
           <div>
-            <p class="text-white font-semibold text-sm">Currículum Vitae</p>
+            <p class="text-white font-semibold text-sm">{t('hero.cvTitle')}</p>
           </div>
         </div>
         <span class="material-symbols-outlined text-[#4edea3] group-hover:translate-x-1 transition-transform">arrow_forward</span>
@@ -184,9 +159,9 @@ const email = 'sekaidev@hotmail.com'
         <div>
           <div class="flex items-center gap-1.5 mb-1.5">
             <span class="material-symbols-outlined text-[#4edea3] text-[18px]">alternate_email</span>
-            <span class="font-mono text-xs text-[#4edea3] uppercase tracking-wider font-bold">Email Directo</span>
+            <span class="font-mono text-xs text-[#4edea3] uppercase tracking-wider font-bold">{t('hero.emailLabel')}</span>
           </div>
-          <p class="text-xs text-zinc-400 mb-3">¿Tienes una propuesta o proyecto? Escríbeme directamente:</p>
+          <p class="text-xs text-zinc-400 mb-3">{t('hero.emailHint')}</p>
         </div>
         <a
           class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#1e1f25] hover:bg-[#292a2f] border border-white/[0.08] hover:border-[#4edea3]/40 text-[#4edea3] font-mono text-xs transition-colors"
@@ -200,17 +175,13 @@ const email = 'sekaidev@hotmail.com'
 
     <!-- WORKSPACE MOOD IMAGE (Span 6 Desktop, 6 Tablet) -->
     <article class="md:col-span-6 lg:col-span-6 bento-card rounded-2xl overflow-hidden relative min-h-[230px] group">
-      <div
-        class="bg-cover bg-center absolute inset-0 w-full h-full group-hover:scale-105 transition-transform duration-700"
-        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFgoK8-2N41SAtFoo6BTLgx4j-gzXRXMNf82vz25NV5gwUGJE7VQAhz8J1rDZux277uuXFB16UJJJ8KcavF4w5qOH3mL-lu5Losa6b8qZhlEWLQbGVlPAbTFefvb4dqmVUapJZDJuQl5OunIWowCBchYi67szvD5YwFbAWsSULZ2I6JtiXf8oPq0GDAAXqoU85-xyWBrCgUvQNEZ_5lGxBkLarEXFH_s7p0FM5Cy0');"
-      ></div>
+      <img src={DK.src} />
       <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#12141A]/50 to-transparent"></div>
       <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-center justify-between border-t border-white/[0.06] bg-[#090A0F]/60 backdrop-blur-sm">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[#4edea3] text-[18px]">nightlight</span>
-          <span class="font-mono text-xs text-white tracking-wider uppercase font-semibold">Taller Nocturno SekaiDev</span>
+          <span class="font-mono text-xs text-white tracking-wider uppercase font-semibold">{t('hero.locationTag')}</span>
         </div>
-        <span class="font-mono text-xs text-zinc-400">LATAM / Santiago GMT-3</span>
       </div>
     </article>
 

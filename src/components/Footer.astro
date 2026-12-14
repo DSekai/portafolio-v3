@@ -1,3 +1,10 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+---
+
 <footer class="w-full bg-[#0d0e13] border-t border-white/[0.06] py-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
     <div class="flex flex-col items-center md:items-start gap-1">
@@ -5,13 +12,8 @@
         <div class="w-2 h-2 rounded-full bg-[#4edea3]"></div>
         <span class="font-mono text-xs text-white uppercase tracking-wider font-bold">Manuel Palta Caro • SekaiDev</span>
       </div>
-      <p class="text-xs text-zinc-500">Full Stack Developer — Obsidian cyber-minimalism &amp; high performance architectures.</p>
+      <p class="text-xs text-zinc-500">{t('footer.description')}</p>
     </div>
-    <div class="flex items-center gap-4">
-      <a class="text-xs text-zinc-400 hover:text-[#4edea3] transition-colors font-mono" href="#inicio">Inicio</a>
-      <a class="text-xs text-zinc-400 hover:text-[#4edea3] transition-colors font-mono" href="#proyectos">Proyectos</a>
-      <a class="text-xs text-zinc-400 hover:text-[#4edea3] transition-colors font-mono" href="#contacto">Contacto</a>
-    </div>
-    <div class="font-mono text-xs text-zinc-500">© 2024 SEKAIDEV. All systems nominal.</div>
+    <div class="font-mono text-xs text-zinc-500">{t('footer.rights')}</div>
   </div>
 </footer>

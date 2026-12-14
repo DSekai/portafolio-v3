@@ -1,4 +1,25 @@
-<article class="md:col-span-6 lg:col-span-6 bg-[#0d0e13] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between shadow-2xl relative" data-code-card>
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+
+const messages = {
+  run: t('code.run'),
+  running: t('code.running'),
+  output: t('code.output'),
+  ready: t('code.ready'),
+  idle: t('code.idle'),
+  statusOk: t('code.statusOk'),
+  statusIdle: t('code.statusIdle'),
+}
+---
+
+<article
+  class="md:col-span-6 lg:col-span-6 bg-[#0d0e13] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between shadow-2xl relative"
+  data-code-card
+  data-messages={JSON.stringify(messages)}
+>
   <!-- Terminal Header -->
   <div class="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08]">
     <div class="flex items-center gap-2">
@@ -13,7 +34,7 @@
       type="button"
     >
       <span class="material-symbols-outlined text-[15px]" data-run-icon>play_arrow</span>
-      <span data-run-text>RUN</span>
+      <span data-run-text>{t('code.run')}</span>
     </button>
   </div>
   <!-- Syntax Highlighted Code Area -->
@@ -22,8 +43,8 @@
   </div>
   <!-- Terminal Output Console -->
   <div class="mt-3 px-3 py-2 rounded-lg bg-[#090a0f] border border-white/[0.06] text-xs font-mono flex items-center justify-between" data-terminal-output>
-    <span class="text-zinc-300" data-output-content>&gt; Output: <span class="text-[#4edea3]">☕ ¡Café listo! (status: true)</span></span>
-    <span class="text-[#4edea3] font-semibold" data-output-status>[200 OK]</span>
+    <span class="text-zinc-300" data-output-content>&gt; {t('code.output')} <span class="text-[#4edea3]">{t('code.ready')}</span></span>
+    <span class="text-[#4edea3] font-semibold" data-output-status>{t('code.statusOk')}</span>
   </div>
 </article>
 
@@ -37,6 +58,15 @@
     const output = card.querySelector<HTMLElement>('[data-terminal-output]')
     const outputContent = card.querySelector<HTMLElement>('[data-output-content]')
     const outputStatus = card.querySelector<HTMLElement>('[data-output-status]')
+    const messages = JSON.parse(card.dataset.messages || '{}') as {
+      run: string
+      running: string
+      output: string
+      ready: string
+      idle: string
+      statusOk: string
+      statusIdle: string
+    }
 
     const codeSnippetTokens = [
       { text: 'function', className: 'text-[#EC4899] font-semibold' },
@@ -53,9 +83,9 @@
       { text: ': wantCoffee,\n    ' },
       { text: 'message', className: 'text-white' },
       { text: ': wantCoffee\n      ? ' },
-      { text: '"☕ ¡Café listo! (status: true)"', className: 'text-[#4edea3]' },
+      { text: JSON.stringify(messages.ready), className: 'text-[#4edea3]' },
       { text: '\n      : ' },
-      { text: '"😴 En recarga de energía"', className: 'text-zinc-500' },
+      { text: JSON.stringify(messages.idle), className: 'text-zinc-500' },
       { text: '\n  };\n}' },
     ]
 
@@ -129,7 +159,7 @@
         runIcon.innerText = 'refresh'
         runIcon.classList.add('animate-spin')
       }
-      if (runText) runText.innerText = 'RUNNING...'
+      if (runText) runText.innerText = messages.running
       if (output) output.classList.add('opacity-40')
 
       coffeeState = !coffeeState
@@ -139,16 +169,16 @@
           runIcon.innerText = 'play_arrow'
           runIcon.classList.remove('animate-spin')
         }
-        if (runText) runText.innerText = 'RUN'
+        if (runText) runText.innerText = messages.run
 
         if (output && outputContent && outputStatus) {
           if (coffeeState) {
-            outputContent.innerHTML = '> Output: <span class="text-[#4edea3]">☕ ¡Café listo! (status: true)</span>'
-            outputStatus.innerText = '[200 OK]'
+            outputContent.innerHTML = `> ${escapeHtml(messages.output)} <span class="text-[#4edea3]">${escapeHtml(messages.ready)}</span>`
+            outputStatus.innerText = messages.statusOk
             outputStatus.className = 'text-[#4edea3] font-semibold'
           } else {
-            outputContent.innerHTML = '> Output: <span class="text-[#6ff6ff]">😴 En recarga de energía (status: false)</span>'
-            outputStatus.innerText = '[304 IDLE]'
+            outputContent.innerHTML = `> ${escapeHtml(messages.output)} <span class="text-[#6ff6ff]">${escapeHtml(messages.idle)}</span>`
+            outputStatus.innerText = messages.statusIdle
             outputStatus.className = 'text-zinc-500 font-semibold'
           }
           output.classList.remove('opacity-40')

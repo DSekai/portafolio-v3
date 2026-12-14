@@ -1,15 +1,20 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+
 const sections = [
-  { name: 'Inicio', href: '#inicio' },
-  { name: 'Sobre mí', href: '#sobre-mi' },
-  { name: 'Tecnologías', href: '#tecnologias' },
-  { name: 'Experiencia', href: '#experiencia' },
-  { name: 'Proyectos', href: '#proyectos' },
-  { name: 'Contacto', href: '#contacto' },
+  { name: t('nav.home'), href: '#inicio' },
+  { name: t('nav.about'), href: '#sobre-mi' },
+  { name: t('nav.tech'), href: '#tecnologias' },
+  { name: t('nav.experience'), href: '#experiencia' },
+  { name: t('nav.projects'), href: '#proyectos' },
+  { name: t('nav.contact'), href: '#contacto' },
 ]
 ---
 
-<nav class="hidden md:flex items-center gap-1.5 bg-[#12141A]/90 border border-white/[0.06] p-1 rounded-xl shadow-inner" aria-label="Navegación principal">
+<nav class="hidden md:flex items-center gap-1.5 bg-[#12141A]/90 border border-white/[0.06] p-1 rounded-xl shadow-inner" aria-label={t('nav.aria')}>
   {sections.map((section) => {
     const id = section.href.slice(1)
 

@@ -1,0 +1,51 @@
+---
+import Footer from '../Footer.astro'
+import ContactCta from '../sections/ContactCta.astro'
+import Experience from '../sections/Experience.astro'
+import Hero from '../sections/Hero.astro'
+import Projects from '../sections/Projects.astro'
+import Layout from '../../layouts/Layout.astro'
+---
+
+<Layout>
+  <main class="w-full pt-20 pb-16 bg-[#090A0F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <Hero />
+      <Experience />
+      <Projects />
+      <ContactCta />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const copyButtons = Array.from(document.querySelectorAll<HTMLElement>('[data-copy-email]'))
+
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const email = button.dataset.copyEmail
+      if (!email) return
+
+      try {
+        await navigator.clipboard.writeText(email)
+        const text = button.querySelector<HTMLElement>('[data-copy-text]')
+        const icon = button.querySelector<HTMLElement>('[data-copy-icon]')
+        if (!text || !icon) return
+
+        const originalText = text.textContent ?? ''
+        const originalIcon = icon.textContent ?? 'content_copy'
+        const success = button.dataset.copySuccess || 'Copied!'
+        text.textContent = success
+        icon.textContent = 'check'
+
+        window.setTimeout(() => {
+          text.textContent = originalText
+          icon.textContent = originalIcon
+        }, 2000)
+      } catch (error) {
+        console.error('Error al copiar correo:', error)
+      }
+    })
+  })
+</script>

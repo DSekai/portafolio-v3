@@ -1,21 +1,69 @@
 ---
 import Header from '../components/Header.astro'
 import '../css/Global.css'
+import logo from '../assets/svgviewer-png-output.png'
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+const pathname = Astro.url.pathname
+const esPath = getLocalizedPath(pathname, 'es')
+const enPath = getLocalizedPath(pathname, 'en')
+const site = Astro.site?.toString().replace(/\/$/, '') ?? ''
+const esHref = `${site}${esPath}`
+const enHref = `${site}${enPath}`
 ---
 
 <!doctype html>
-<html class="dark" lang="en">
+<html class="dark" lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Manuel Palta Caro — SekaiDev | Full Stack Developer</title>
+    <title>{t('meta.title')}</title>
+    <meta name="description" content={t('meta.description')} />
+    <link rel="alternate" hreflang="es" href={esHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={esHref} />
+
+    <script is:inline>
+      ;(function () {
+        var path = window.location.pathname
+        var isEn = path === '/en' || path.indexOf('/en/') === 0
+        var stored = null
+        try {
+          stored = localStorage.getItem('lang')
+        } catch (e) {}
+        var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'])
+        var prefersEn = nav.some(function (l) {
+          return String(l).toLowerCase().indexOf('en') === 0
+        })
+        var pick = stored === 'en' || stored === 'es' ? stored : prefersEn ? 'en' : 'es'
+        var targetIsEn = pick === 'en'
+        if (targetIsEn !== isEn) {
+          var next
+          if (targetIsEn) {
+            next = (path === '/' ? '/en/' : '/en' + path) + window.location.search + window.location.hash
+          } else {
+            next = (path.replace(/^\/en(?=\/|$)/, '') || '/') + window.location.search + window.location.hash
+          }
+          window.location.replace(next)
+        }
+      })()
+    </script>
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href={logo.src} />
   </head>
   <body>
     <Header />
