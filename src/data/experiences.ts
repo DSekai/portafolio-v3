@@ -14,9 +14,9 @@ const experiences: Record<Lang, ExperienceItem[]> = {
   es: [
     {
       role: 'Desarrollador Backend',
-      company: 'No-Contry • BarberHub',
+      company: 'BarberHub • App de reservas para barberías',
       period: '2024',
-      meta: '01 // BACKEND & APIs',
+      meta: 'No-Country - Argentina',
       description:
         'Participé en el desarrollo de una aplicación web para barberías, implementando funcionalidades para automatizar la reserva de citas y optimizar la gestión de servicios. Contribuí al desarrollo de herramientas para gestionar modificaciones e imprevistos en las reservas, facilitando la administración del negocio y mejorando la experiencia de los usuarios.',
       tags: ['Nest.js', 'PostgreSQL', 'React.js', 'TypeScript', 'Prisma'],
@@ -24,12 +24,12 @@ const experiences: Record<Lang, ExperienceItem[]> = {
     },
     {
       role: 'Desarrollador Full Stack',
-      company: 'Coltec SPA • HarryApp',
+      company: 'HarryApp • ERP y gestión integral para restaurantes ',
       period: '2023',
-      meta: '02 // FULL STACK & PRODUCTO',
+      meta: 'Coltec SPA - Chile',
       description:
         'Colaboré en la creación de una aplicación orientada a restaurantes, integrando módulos para la gestión de menús, seguimiento de inventario y administración de personal. Esta solución contribuyó significativamente a optimizar los procesos internos del negocio.',
-      tags: ['PHP', 'MySQL', 'REST APIs'],
+      tags: ['PHP', 'MySQL', 'JQuery', 'JavaScript'],
       current: false,
     },
   ],
