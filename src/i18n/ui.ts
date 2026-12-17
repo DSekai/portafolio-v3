@@ -10,8 +10,7 @@ export const defaultLang: Lang = 'es'
 export const ui = {
   es: {
     'meta.title': 'Manuel Palta Caro — SekaiDev | Desarrollador Full Stack',
-    'meta.description':
-      'Portafolio de Manuel Palta Caro (SekaiDev), desarrollador de software full stack especializado en TypeScript, React, Node.js y bases de datos.',
+    'meta.description': 'Portafolio de Manuel Palta Caro (SekaiDev), desarrollador de software full stack especializado en TypeScript, React, Node.js y bases de datos.',
 
     'nav.home': 'Inicio',
     'nav.about': 'Sobre mí',
@@ -47,18 +46,16 @@ export const ui = {
 
     'projects.title': 'Proyectos Destacados',
     'projects.subtitle': 'Soluciones con impacto real y arquitectura limpia',
-    'projects.demo': 'Demo en vivo',
-    'projects.source': 'Código fuente',
+    'projects.demo': 'Ver Demo',
+    'projects.source': 'Repositorio',
 
     'contact.kicker': '¿Creamos algo extraordinario?',
     'contact.title': '¿Listo para llevar tu visión al siguiente nivel?',
-    'contact.subtitle':
-      'Disponible para roles Full Stack, colaboraciones estratégicas o desarrollo de plataformas a medida.',
+    'contact.subtitle': 'Disponible para roles Full Stack, colaboraciones estratégicas o desarrollo de plataformas a medida.',
     'contact.cta': 'Contactar por Email',
     'contact.copy': 'Copiar',
 
-    'footer.description':
-      'Full Stack Developer — Crafting digital experiences with clean design and high-performance architecture.',
+    'footer.description': 'Full Stack Developer — Crafting digital experiences with clean design and high-performance architecture.',
     'footer.rights': '© 2026 SEKAIDEV. All systems nominal.',
 
     'code.run': 'RUN',
@@ -71,8 +68,7 @@ export const ui = {
   },
   en: {
     'meta.title': 'Manuel Palta Caro — SekaiDev | Full Stack Developer',
-    'meta.description':
-      'Portfolio of Manuel Palta Caro (SekaiDev), a full stack software developer specialized in TypeScript, React, Node.js, and databases.',
+    'meta.description': 'Portfolio of Manuel Palta Caro (SekaiDev), a full stack software developer specialized in TypeScript, React, Node.js, and databases.',
 
     'nav.home': 'Home',
     'nav.about': 'About me',
@@ -91,7 +87,7 @@ export const ui = {
     'hero.available': 'AVAILABLE FOR NEW PROJECTS',
     'hero.role': 'Software Developer',
     'hero.bio':
-      "More than writing code, I build digital experiences with soul. My focus is on TypeScript, crafting frontend experiences and solid backend solutions, alongside database technologies. What truly motivates me is turning ideas into solutions that solve real problems and bring value to people.",
+      'More than writing code, I build digital experiences with soul. My focus is on TypeScript, crafting frontend experiences and solid backend solutions, alongside database technologies. What truly motivates me is turning ideas into solutions that solve real problems and bring value to people.',
     'hero.copyEmail': 'Copy email',
     'hero.copyEmailSuccess': 'Copied successfully!',
     'hero.highCraft': 'HIGH CRAFT',
@@ -109,17 +105,15 @@ export const ui = {
     'projects.title': 'Featured Projects',
     'projects.subtitle': 'Solutions with real impact and clean architecture',
     'projects.demo': 'Live demo',
-    'projects.source': 'Source code',
+    'projects.source': 'Repository ',
 
-    'contact.kicker': "Shall we build something extraordinary?",
+    'contact.kicker': 'Shall we build something extraordinary?',
     'contact.title': 'Ready to take your vision to the next level?',
-    'contact.subtitle':
-      'Available for Full Stack roles, strategic collaborations, or custom platform development.',
+    'contact.subtitle': 'Available for Full Stack roles, strategic collaborations, or custom platform development.',
     'contact.cta': 'Contact via Email',
     'contact.copy': 'Copy',
 
-    'footer.description':
-      'Full Stack Developer — Crafting digital experiences with clean design and high-performance architecture.',
+    'footer.description': 'Full Stack Developer — Crafting digital experiences with clean design and high-performance architecture.',
     'footer.rights': '© 2026 SEKAIDEV. All systems nominal.',
 
     'code.run': 'RUN',
