@@ -105,7 +105,7 @@ export const ui = {
     'projects.title': 'Featured Projects',
     'projects.subtitle': 'Solutions with real impact and clean architecture',
     'projects.demo': 'Live demo',
-    'projects.source': 'Repository ',
+    'projects.source': 'Repository',
 
     'contact.kicker': 'Shall we build something extraordinary?',
     'contact.title': 'Ready to take your vision to the next level?',
